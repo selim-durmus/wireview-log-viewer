@@ -175,6 +175,25 @@
   .dev-settings { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
   .dev-settings b { color: var(--ink-2); font-weight: 500; }
   .in-app .browser-only { display: none !important; }
+
+  /* Windows app: no OS title bar, the header is the title bar and only the content below it scrolls */
+  body.in-app { height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  .in-app header.top {
+    flex: none; flex-wrap: nowrap; position: static; height: 46px; padding: 0 0 0 16px;
+    background: var(--page); backdrop-filter: none; app-region: drag;
+  }
+  .in-app header.top button, .in-app header.top input { app-region: no-drag; }
+  .in-app .app-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .win-ctl { display: none; align-self: stretch; margin-left: 4px; }
+  .in-app .win-ctl { display: flex; }
+  .win-ctl button {
+    width: 46px; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent;
+    color: var(--ink-2); font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets"; font-size: 10px;
+  }
+  .win-ctl button:hover { border: 0; background: rgba(255,255,255,0.08); color: var(--ink); }
+  .win-ctl button:active { background: rgba(255,255,255,0.05); }
+  .win-ctl button.close:hover { background: #c42b1c; color: #fff; }
+  .win-ctl button.close:active { background: #c42b1ccc; }
   .hidden { display: none !important; }
   footer { color: var(--muted); font-size: 12px; padding: 18px 16px 28px; text-align: center; }
   @media (max-width: 640px) {
@@ -192,6 +211,11 @@
   <button id="btnExportEvents" class="hidden">Export events</button>
   <button id="btnOpen" class="primary">Open file…</button>
   <input type="file" id="fileInput" accept=".wvl,.csv" multiple hidden>
+  <div class="win-ctl" aria-label="Window">
+    <button id="winMin" title="Minimize" aria-label="Minimize">&#xE921;</button>
+    <button id="winMax" title="Maximize" aria-label="Maximize">&#xE922;</button>
+    <button id="winClose" class="close" title="Close" aria-label="Close">&#xE8BB;</button>
+  </div>
 </header>
 
 <main>

@@ -35,6 +35,7 @@ Requirements:
 Close WireView2 first; only one app can use the device at a time. Then run `WireViewLogViewer.exe`.
 
 - **Connects automatically** and shows live readings: power, per-pin current against the pin limit, temperatures, fan, cable rating and faults.
+- **No separate title bar:** the app's header bar takes its place. Drag it to move the window, double-click it to maximize, and use the buttons on the right to minimize, maximize or close.
 - **Update history** reads the device memory directly. With *Update when connected* (on by default), this happens every time the app connects.
   - The first read takes about 30 s.
   - After that, only data written since the last download is read, usually 1–2 memory blocks (well under a second). Everything older is taken from the previous download.

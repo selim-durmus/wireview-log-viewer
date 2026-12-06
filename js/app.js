@@ -1496,9 +1496,31 @@
     return list;
   }
 
+  // Windows app: the header replaces the OS title bar (see MainForm); everything below it scrolls
+  function initWindowChrome() {
+    const header = document.querySelector('header.top');
+    const scroller = document.createElement('div');
+    scroller.className = 'app-scroll';
+    [...document.body.children].forEach(el => {
+      if (el !== header && !el.classList.contains('tooltip') && el.tagName !== 'SCRIPT') scroller.appendChild(el);
+    });
+    header.after(scroller);
+    const max = $('#winMax');
+    const setMax = m => {
+      max.innerHTML = m ? '&#xE923;' : '&#xE922;';
+      max.title = m ? 'Restore' : 'Maximize'; max.setAttribute('aria-label', max.title);
+    };
+    $('#winMin').addEventListener('click', () => call('window.minimize'));
+    max.addEventListener('click', () => call('window.toggleMaximize'));
+    $('#winClose').addEventListener('click', () => call('window.close'));
+    onHost('window.state', d => setMax(d.maximized));
+    call('window.state').then(d => setMax(d.maximized)).catch(() => {});
+  }
+
   async function initHost() {
     if (!HOST) return;
     document.body.classList.add('in-app');
+    initWindowChrome();
     HOST.addEventListener('message', e => {
       const m = e.data;
       if (m && m.id && RPC.pending.has(m.id)) {
